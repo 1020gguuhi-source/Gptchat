@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Chatbot</title>
+<style>
+body { font-family: Arial; margin: 10px; background: #121212; color: #fff; }
+#messages { height: 300px; overflow-y: auto; border-bottom: 1px solid #444; margin-bottom: 10px; }
+.user { color: #81c784; margin-bottom: 4px; }
+.bot { color: #90caf9; margin-bottom: 8px; }
+img { max-width: 100%; margin-top: 5px; border-radius: 6px; }
+input { width: 70%; padding: 8px; }
+button { padding: 8px; background: #2196f3; color: white; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div id="messages">
+  <div class="bot">🤖 Hi! I can do math, generate names, passwords, numbers, and images.<br>
+Try:<br>
+• 2 + 5 * 3<br>
+• generate number<br>
+• generate password<br>
+• generate name<br>
+• generate image
+  </div>
+</div>
+
+<input id="input" placeholder="Type here...">
+<button id="send">Send</button>
+
+<script>
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const messages = document.getElementById("messages");
+
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+  messages.innerHTML += `<div class="user">You: ${text}</div>`;
+  const lower = text.toLowerCase();
+  let reply = "";
+
+  // Math
+  if (/^[0-9+\\-*/().\\s]+$/.test(text)) {
+    try { reply = "Answer: " + eval(text); }
+    catch { reply = "Invalid math."; }
+  }
+  // Image generator
+  else if (lower.includes("generate image")) {
+    const img = "https://picsum.photos/400/200?random=" + Math.floor(Math.random()*10000);
+    reply = "Generated image:<br><img src='" + img + "'>";
+  }
+  // Number
+  else if (lower.includes("generate number")) {
+    reply = "Random number: " + Math.floor(Math.random()*100);
+  }
+  // Password
+  else if (lower.includes("generate password")) {
+    reply = "Password: " + Math.random().toString(36).slice(-10);
+  }
+  // Name
+  else if (lower.includes("generate name")) {
+    const names = ["Alex","Jordan","Sam","Taylor","Riley"];
+    reply = "Name: " + names[Math.floor(Math.random()*names.length)];
+  }
+  else {
+    reply = "I can do math or generate things 👍";
+  }
+
+  messages.innerHTML += `<div class="bot">Bot: ${reply}</div>`;
+  messages.scrollTop = messages.scrollHeight;
+  input.value = "";
+}
+
+send.addEventListener("click", sendMessage);
+input.addEventListener("keydown", e => { if(e.key==="Enter") sendMessage(); });
+</script>
+
+</body>
+</html>
